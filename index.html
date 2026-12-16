@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizki Nuraini | Akuntansi & Sistem Keuangan</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Typed.js -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        fin: {
+                            bg: '#f8fafc',
+                            surface: '#ffffff',
+                            navy: '#0f172a',
+                            emerald: '#047857',
+                            emeraldLight: '#ecfdf5',
+                            gold: '#b45309',
+                            border: '#e2e8f0',
+                            muted: '#475569'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-fin-bg text-fin-navy antialiased selection:bg-fin-emerald selection:text-white">
+
+    <!-- WRAPPER UTAMA WEBSITE -->
+    <div id="web-portfolio-root">
+        <div class="ledger-pattern" aria-hidden="true"></div>
+
+        <!-- NAVBAR -->
+        <nav class="fixed w-full top-0 z-50 fin-nav transition-all duration-300" id="navbar">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <a href="#home" class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-fin-navy text-white font-serif font-bold text-lg flex items-center justify-center shadow-sm">
+                            RN
+                        </span>
+                        <div>
+                            <span class="font-bold text-fin-navy tracking-tight block leading-none">Rizki Nuraini</span>
+                            <span class="text-[11px] text-fin-emerald font-semibold tracking-wider uppercase">Accounting & Finance</span>
+                        </div>
+                    </a>
+
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#home" class="text-sm font-medium text-fin-muted hover:text-fin-emerald transition-colors">Beranda</a>
+                        <a href="#about" class="text-sm font-medium text-fin-muted hover:text-fin-emerald transition-colors">Profil</a>
+                        <a href="#portfolio" class="text-sm font-medium text-fin-muted hover:text-fin-emerald transition-colors">Portofolio</a>
+                        <a href="#resume" class="text-sm font-medium text-fin-muted hover:text-fin-emerald transition-colors">Pengalaman</a>
+                        <a href="#certs" class="text-sm font-medium text-fin-muted hover:text-fin-emerald transition-colors">Sertifikasi</a>
+                    </div>
+
+                    <div class="hidden md:flex items-center gap-3">
+                        <button onclick="generateAndDownloadCV()" class="px-4 py-2 rounded-lg border border-fin-emerald text-fin-emerald font-semibold text-xs hover:bg-fin-emerald hover:text-white transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fas fa-file-pdf"></i> Unduh CV (PDF)
+                        </button>
+                        <a href="#contact" class="px-5 py-2 rounded-lg bg-fin-navy text-white font-semibold text-xs hover:bg-slate-800 transition-all shadow-sm">
+                            Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full grid md:grid-cols-12 gap-12 items-center">
+
+                <div class="md:col-span-7 order-2 md:order-1" data-aos="fade-right" data-aos-duration="900">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fin-emeraldLight border border-emerald-200 text-xs font-semibold text-fin-emerald mb-6">
+                        <span class="w-2 h-2 rounded-full bg-fin-emerald animate-pulse"></span>
+                        Siap Bekerja • Lulusan D3 Komputerisasi Akuntansi (IPK 3.92)
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-fin-navy leading-tight mb-4">
+                        Rizki <span class="text-fin-emerald">Nuraini</span>
+                    </h1>
+
+                    <div class="h-8 md:h-10 mb-5 text-lg md:text-xl font-medium text-fin-muted">
+                        <span>Fokus Bidang: </span>
+                        <span id="typed-text" class="text-fin-navy font-bold"></span>
+                    </div>
+
+                    <p id="hero-summary-text" class="text-fin-muted text-base md:text-lg max-w-2xl mb-8 leading-relaxed">
+                        Lulusan D3 Komputerisasi Akuntansi Universitas Komputer Indonesia dengan spesialisasi penyusunan laporan keuangan (Laba Rugi & Laporan Posisi Keuangan) berbasis SAK EMKM, pengolahan data transaksi, rekonsiliasi kas, serta pengendalian persediaan (*stock opname*).
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <button onclick="generateAndDownloadCV()" class="px-6 py-3 rounded-lg bg-fin-emerald text-white font-semibold text-sm hover:bg-emerald-800 transition-all shadow-sm flex items-center gap-2 cursor-pointer">
+                            <i class="fas fa-download"></i> Unduh CV Keuangan (PDF)
+                        </button>
+                        <a href="https://www.linkedin.com/in/rizki-nuraini-97b1512a6" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg bg-white border border-fin-border text-fin-navy font-semibold text-sm hover:border-fin-navy transition-all flex items-center gap-2">
+                            <i class="fab fa-linkedin text-blue-700 text-lg"></i> Profil LinkedIn
+                        </a>
+                    </div>
+
+                    <!-- Highlight Metrik Utama -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-fin-border max-w-lg">
+                        <div>
+                            <p class="text-2xl font-bold text-fin-navy">3.92<span class="text-sm font-normal text-fin-muted">/4.00</span></p>
+                            <p class="text-xs text-fin-muted">IPK Komputerisasi Akuntansi</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-fin-emerald">3+ Thn</p>
+                            <p class="text-xs text-fin-muted">Pengalaman Kasir & Inventaris</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-fin-gold">SINTA 5</p>
+                            <p class="text-xs text-fin-muted">Publikasi Sistem Akuntansi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOTO PROFIL FORMAL -->
+                <div class="md:col-span-5 order-1 md:order-2 flex justify-center" data-aos="fade-left" data-aos-duration="900">
+                    <div class="relative w-72 sm:w-80">
+                        <div class="absolute -inset-3 rounded-2xl bg-gradient-to-tr from-fin-emerald/20 via-emerald-100/40 to-amber-100/50 -rotate-2"></div>
+                        <div class="relative bg-white p-3 rounded-2xl border border-fin-border shadow-lg">
+                            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100">
+                                <img src="3x4.jpg" alt="Foto Formal Rizki Nuraini" class="w-full h-full object-cover object-top" onerror="this.src='gambar saya.jfif'">
+                            </div>
+                            <div class="pt-3 pb-1 px-1 flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-bold text-fin-navy">Rizki Nuraini, A.Md.Kom.</p>
+                                    <p class="text-xs text-fin-muted">Bandung, Jawa Barat</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-fin-emeraldLight text-fin-emerald text-[11px] font-bold">
+                                    SAK EMKM
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT / PROFIL SECTION -->
+        <section id="about" class="py-20 bg-white border-t border-fin-border">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="mb-12" data-aos="fade-up">
+                    <span class="text-xs font-bold tracking-wider uppercase text-fin-emerald block mb-2">01. Ringkasan Profesional</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-fin-navy">Profil & Kompetensi Akuntansi</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+                    <!-- Kartu Ringkasan -->
+                    <div class="lg:col-span-6 fin-card p-8 flex flex-col justify-between" data-aos="fade-right">
+                        <div>
+                            <div class="flex items-center gap-4 mb-6 pb-5 border-b border-fin-border">
+                                <img src="gambar saya.jfif" alt="Rizki Nuraini" class="w-16 h-16 rounded-full object-cover object-[center_28%] border-2 border-fin-emerald" onerror="this.style.display='none'">
+                                <div>
+                                    <h3 class="text-lg font-bold text-fin-navy">Rizki Nuraini</h3>
+                                    <p class="text-xs text-fin-muted">Lulusan D3 Komputerisasi Akuntansi • UNIKOM</p>
+                                </div>
+                            </div>
+
+                            <p id="about-bio-text" class="text-fin-muted text-sm md:text-base leading-relaxed text-justify mb-6">
+                                Lulusan D3 Komputerisasi Akuntansi Universitas Komputer Indonesia dengan ketelitian tinggi dalam pencatatan transaksi keuangan, penyusunan laporan keuangan berkala (Laba Rugi dan Laporan Posisi Keuangan) sesuai standar SAK EMKM, serta pengelolaan database akuntansi berbasis Microsoft Excel, MYOB, dan MySQL. Berpengalaman lebih dari tiga tahun menangani arus kas harian, transaksi kasir, dan pengendalian stok inventaris (*stock opname*), serta memiliki rekam jejak penyusunan Rencana Anggaran Biaya (RAB), realisasi anggaran, dan laporan pertanggungjawaban keuangan organisasi.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3 pt-4 border-t border-fin-border text-xs text-fin-muted">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-map-marker-alt text-fin-emerald w-4"></i>
+                                <span>Jalan Cilengkrang 1, Bandung</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-envelope text-fin-emerald w-4"></i>
+                                <span>rizkinuraini158@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-phone text-fin-emerald w-4"></i>
+                                <span>083821196314</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-graduation-cap text-fin-emerald w-4"></i>
+                                <span>IPK 3.92 / 4.00 (Cum Laude)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Pilar Kompetensi Keuangan -->
+                    <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4" data-aos="fade-left">
+                        <div class="fin-card p-6 border-l-4 border-l-fin-emerald flex flex-col justify-center">
+                            <div class="w-10 h-10 rounded-lg bg-fin-emeraldLight text-fin-emerald flex items-center justify-center mb-4">
+                                <i class="fas fa-file-invoice-dollar text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-fin-navy mb-1.5">Pelaporan Keuangan (SAK EMKM)</h4>
+                            <p class="text-xs text-fin-muted leading-relaxed">Penyusunan jurnal umum, buku besar, jurnal penyesuaian, Laporan Laba Rugi, dan Laporan Posisi Keuangan.</p>
+                        </div>
+
+                        <div class="fin-card p-6 border-l-4 border-l-fin-navy flex flex-col justify-center">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 text-fin-navy flex items-center justify-center mb-4">
+                                <i class="fas fa-table text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-fin-navy mb-1.5">Microsoft Excel & MYOB</h4>
+                            <p class="text-xs text-fin-muted leading-relaxed">Pengolahan data keuangan, rekonsiliasi transaksi, fungsi lookup/logika, serta pembukuan terkomputerisasi MYOB.</p>
+                        </div>
+
+                        <div class="fin-card p-6 border-l-4 border-l-fin-gold flex flex-col justify-center">
+                            <div class="w-10 h-10 rounded-lg bg-amber-50 text-fin-gold flex items-center justify-center mb-4">
+                                <i class="fas fa-boxes-stacked text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-fin-navy mb-1.5">Kas & Pengendalian Persediaan</h4>
+                            <p class="text-xs text-fin-muted leading-relaxed">Pengelolaan arus kas harian, pencatatan kartu persediaan (perpetual & periodik), serta audit fisik *stock opname*.</p>
+                        </div>
+
+                        <div class="fin-card p-6 border-l-4 border-l-sky-700 flex flex-col justify-center">
+                            <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center mb-4">
+                                <i class="fas fa-database text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-fin-navy mb-1.5">Sistem Informasi Akuntansi</h4>
+                            <p class="text-xs text-fin-muted leading-relaxed">Perancangan database akuntansi (MySQL) dan otomasi laporan keuangan berbasis web untuk efisiensi pembukuan UMKM.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO / PROYEK AKUNTANSI SECTION -->
+        <section id="portfolio" class="py-20 bg-fin-bg border-t border-fin-border">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6" data-aos="fade-up">
+                    <div>
+                        <span class="text-xs font-bold tracking-wider uppercase text-fin-emerald block mb-2">02. Studi Kasus & Karya</span>
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-fin-navy">Portofolio Sistem & Riset Keuangan</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold" id="filter-buttons">
+                        <button class="filter-btn px-4 py-2 rounded-lg bg-fin-navy text-white transition-all cursor-pointer" data-filter="all">Semua Karya</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg bg-white border border-fin-border text-fin-muted hover:text-fin-navy transition-all cursor-pointer" data-filter="accounting">Sistem Akuntansi</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg bg-white border border-fin-border text-fin-muted hover:text-fin-navy transition-all cursor-pointer" data-filter="publication">Publikasi Jurnal</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg bg-white border border-fin-border text-fin-muted hover:text-fin-navy transition-all cursor-pointer" data-filter="innovation">Proyek & Manajemen</button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-container">
+
+                    <!-- PROYEK 1: SIPLABA (Tugas Akhir) -->
+                    <div class="project-item fin-card overflow-hidden flex flex-col group" data-category="accounting" data-aos="fade-up">
+                        <div class="h-48 bg-slate-100 relative overflow-hidden border-b border-fin-border">
+                            <span class="absolute top-3 left-3 bg-fin-emerald text-white text-[11px] font-bold px-2.5 py-1 rounded z-10">TUGAS AKHIR • SAK EMKM</span>
+                            <img src="dahsborad.png" alt="Dashboard SIPLABA Maju Jaya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-fin-navy mb-2">SIPLABA – Laporan Laba Rugi Maju Jaya</h3>
+                            <p class="text-fin-muted text-sm mb-4 leading-relaxed">
+                                Perancangan Sistem Informasi Akuntansi Pengolahan Laporan Laba Rugi berbasis akrual untuk Depot Es Kristal Maju Jaya, mencakup pengelolaan Bagan Akun (COA), jurnal penyesuaian, hingga ekspor laporan PDF.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto pt-3 border-t border-fin-border text-[11px] font-semibold">
+                                <span class="bg-fin-emeraldLight text-fin-emerald px-2.5 py-1 rounded">Laporan Laba Rugi</span>
+                                <span class="bg-slate-100 text-fin-navy px-2.5 py-1 rounded">CodeIgniter 4 & MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYEK 2: SIA Laporan Posisi Keuangan -->
+                    <div class="project-item fin-card overflow-hidden flex flex-col group" data-category="accounting" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-48 bg-slate-100 relative overflow-hidden border-b border-fin-border">
+                            <span class="absolute top-3 left-3 bg-fin-navy text-white text-[11px] font-bold px-2.5 py-1 rounded z-10">SISTEM AKUNTANSI</span>
+                            <img src="login.png" alt="SIA Khamsah Khalifah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-fin-navy mb-2">SIA Laporan Posisi Keuangan (Neraca)</h3>
+                            <p class="text-fin-muted text-sm mb-4 leading-relaxed">
+                                Sistem informasi pencatatan aset, liabilitas, dan ekuitas untuk menyusun Laporan Posisi Keuangan usaha garmen Khamsah Khalifah secara terstruktur dan akurat.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto pt-3 border-t border-fin-border text-[11px] font-semibold">
+                                <span class="bg-fin-emeraldLight text-fin-emerald px-2.5 py-1 rounded">Neraca Keuangan</span>
+                                <span class="bg-slate-100 text-fin-navy px-2.5 py-1 rounded">PHP & MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYEK 3: SIA Persediaan Kosmart -->
+                    <div class="project-item fin-card overflow-hidden flex flex-col group" data-category="accounting" data-aos="fade-up" data-aos-delay="200">
+                        <div class="h-48 bg-slate-100 relative overflow-hidden border-b border-fin-border">
+                            <span class="absolute top-3 left-3 bg-fin-navy text-white text-[11px] font-bold px-2.5 py-1 rounded z-10">INVENTORY ACCOUNTING</span>
+                            <img src="Inventory Card.png" alt="Kartu Persediaan Kosmart" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-fin-navy mb-2">SIA Manajemen Persediaan Kosmart</h3>
+                            <p class="text-fin-muted text-sm mb-4 leading-relaxed">
+                                Digitalisasi kartu persediaan barang masuk dan keluar pada Koperasi Smart Building UNIKOM untuk meminimalkan selisih stok dan mempercepat rekapitulasi nilai persediaan.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto pt-3 border-t border-fin-border text-[11px] font-semibold">
+                                <span class="bg-fin-emeraldLight text-fin-emerald px-2.5 py-1 rounded">Kartu Persediaan</span>
+                                <span class="bg-slate-100 text-fin-navy px-2.5 py-1 rounded">Kontrol Stok</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYEK 4: Publikasi Jurnal INJURATECH -->
+                    <div class="project-item fin-card overflow-hidden flex flex-col group" data-category="publication" data-aos="fade-up">
+                        <div class="h-48 bg-slate-100 relative overflow-hidden border-b border-fin-border">
+                            <span class="absolute top-3 left-3 bg-amber-700 text-white text-[11px] font-bold px-2.5 py-1 rounded z-10">JURNAL SINTA 5</span>
+                            <img src="ISCEER.jpeg" alt="Publikasi Jurnal INJURATECH" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-fin-navy mb-2">Publikasi Jurnal INJURATECH</h3>
+                            <p class="text-fin-muted text-sm mb-4 leading-relaxed">
+                                Artikel ilmiah berjudul <em>"Designing An Accounting Information System For Financial Position Reports In A Garment Business Using PHP And MySQL"</em> yang dipresentasikan pada konferensi ISCEER.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto pt-3 border-t border-fin-border text-[11px] font-semibold">
+                                <span class="bg-amber-50 text-fin-gold px-2.5 py-1 rounded">Publikasi Ilmiah</span>
+                                <span class="bg-slate-100 text-fin-navy px-2.5 py-1 rounded">Akuntansi UMKM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYEK 5: Prosiding SEMBADHA PKN STAN -->
+                    <div class="project-item fin-card overflow-hidden flex flex-col group" data-category="publication" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-48 bg-slate-100 relative overflow-hidden border-b border-fin-border">
+                            <span class="absolute top-3 left-3 bg-amber-700 text-white text-[11px] font-bold px-2.5 py-1 rounded z-10">PROSIDING PKN STAN</span>
+                            <img src="sembadha.jpeg" alt="Prosiding SEMBADHA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-fin-navy mb-2">Prosiding Nasional SEMBADHA</h3>
+                            <p class="text-fin-muted text-sm mb-4 leading-relaxed">
+                                Pemakalah dalam seminar nasional Politeknik Keuangan Negara STAN mengenai peningkatan efisiensi biaya operasional dan kualitas hasil budidaya UMKM Putra Putri Ikan.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto pt-3 border-t border-fin-border text-[11px] font-semibold">
+                                <span class="bg-amber-50 text-fin-gold px-2.5 py-1 rounded">PKN STAN</span>
+                                <span class="bg-slate-100 text-fin-navy px-2.5 py-1 rounded">Efisiensi UMKM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYEK 6: Ketua Tim PKM-PI -->
+                    <div class="project-item fin-card overflow-hidden flex flex-col group" data-category="innovation" data-aos="fade-up" data-aos-delay="200">
+                        <div class="h-48 bg-slate-100 relative overflow-hidden border-b border-fin-border">
+                            <span class="absolute top-3 left-3 bg-sky-700 text-white text-[11px] font-bold px-2.5 py-1 rounded z-10">KETUA TIM • PKM-PI</span>
+                            <img src="PKM.jpeg" alt="PKM-PI AutoFish" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-fin-navy mb-2">Pengelolaan Anggaran & Tim PKM-PI</h3>
+                            <p class="text-fin-muted text-sm mb-4 leading-relaxed">
+                                Memimpin tim pendanaan PKM-PI Kemdikbudristek, bertanggung jawab penuh atas penyusunan RAB, pencatatan bukti pengeluaran dana hibah, serta laporan pertanggungjawaban keuangan akhir.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-auto pt-3 border-t border-fin-border text-[11px] font-semibold">
+                                <span class="bg-sky-50 text-sky-700 px-2.5 py-1 rounded">RAB & SPJ Hibah</span>
+                                <span class="bg-slate-100 text-fin-navy px-2.5 py-1 rounded">Kepemimpinan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME / PENGALAMAN SECTION -->
+        <section id="resume" class="py-20 bg-white border-t border-fin-border">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <span class="text-xs font-bold tracking-wider uppercase text-fin-emerald block mb-2" data-aos="fade-right">03. Rekam Jejak</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-fin-navy mb-10" data-aos="fade-right">Pengalaman Kerja, Pendidikan & Organisasi</h2>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Sidebar Keahlian Akuntansi & Tools -->
+                    <div class="lg:col-span-4 space-y-6" data-aos="fade-right">
+                        <div class="fin-card p-6">
+                            <h3 class="text-sm font-bold text-fin-navy uppercase tracking-wider mb-4 pb-2 border-b border-fin-border">
+                                Keahlian Akuntansi & Keuangan
+                            </h3>
+                            <div class="flex flex-wrap gap-2 text-xs font-medium">
+                                <span class="px-3 py-1.5 rounded-md bg-fin-emeraldLight text-fin-emerald font-semibold">SAK EMKM</span>
+                                <span class="px-3 py-1.5 rounded-md bg-fin-emeraldLight text-fin-emerald font-semibold">Laporan Laba Rugi</span>
+                                <span class="px-3 py-1.5 rounded-md bg-fin-emeraldLight text-fin-emerald font-semibold">Laporan Posisi Keuangan</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">Jurnal & Buku Besar</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">Rekonsiliasi Kas</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">Stock Opname</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">Penyusunan RAB & LPJ</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">Pengarsipan Dokumen</span>
+                            </div>
+                        </div>
+
+                        <div class="fin-card p-6">
+                            <h3 class="text-sm font-bold text-fin-navy uppercase tracking-wider mb-4 pb-2 border-b border-fin-border">
+                                Perangkat Lunak & Sistem
+                            </h3>
+                            <div class="flex flex-wrap gap-2 text-xs font-medium">
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy font-semibold">Microsoft Excel (VLOOKUP, Pivot)</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy font-semibold">MYOB AccountRight</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">MySQL Database</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">CodeIgniter 4 / PHP</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">Microsoft Word & Visio</span>
+                                <span class="px-3 py-1.5 rounded-md bg-slate-100 text-fin-navy">Google Workspace</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Utama (Sumber Data Otomatis untuk CV PDF) -->
+                    <div class="lg:col-span-8 fin-card p-8" data-aos="fade-left">
+
+                        <!-- 1. PENGALAMAN KERJA -->
+                        <h3 class="text-xl font-bold text-fin-navy mb-6 pb-3 border-b border-fin-border flex items-center gap-2">
+                            <i class="fas fa-briefcase text-fin-emerald"></i> Pengalaman Kerja
+                        </h3>
+
+                        <div id="cv-source-work" class="relative border-l-2 border-slate-200 ml-3 space-y-8 mb-10">
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-fin-emerald border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">Kasir & Staf Operasional</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-emerald bg-fin-emeraldLight px-2.5 py-0.5 rounded mt-1 sm:mt-0">Apr 2020 - Sep 2023</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">Toko Sembako / Grosir Maju Jaya - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Mengelola transaksi penjualan harian sebagai kasir, mencatat arus kas masuk dan keluar, serta memastikan kesesuaian saldo kas harian.</li>
+                                    <li>Melaksanakan pengendalian persediaan secara berkala melalui pemeriksaan fisik (stock opname) untuk lebih dari 20 jenis produk dan penataan stok gudang.</li>
+                                    <li>Memverifikasi kesesuaian kuantitas barang datang dari pemasok dengan nota pembelian serta mendukung kelancaran distribusi pesanan pelanggan.</li>
+                                </ul>
+                            </div>
+
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-slate-400 border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">Kerja Praktik / Bagian Arsip & Administrasi Dokumen</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-muted bg-slate-100 px-2.5 py-0.5 rounded mt-1 sm:mt-0">Sep 2024 - Nov 2024</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">Balai Geoteknik, Terowongan dan Struktur - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Melakukan digitalisasi dokumen administrasi melalui pemindaian (scanning) dan pengarsipan data ke media penyimpanan secara akurat.</li>
+                                    <li>Mengelola database dokumen berbasis cloud (Google Drive) yang diklasifikasikan secara sistematis berdasarkan indeks tanggal dan nomor surat untuk memudahkan audit dan penelusuran.</li>
+                                    <li>Menata dan memelihara arsip fisik kantor guna meningkatkan ketertiban administrasi dan efisiensi pencarian dokumen.</li>
+                                </ul>
+                            </div>
+
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-slate-400 border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">Kerja Praktik / Teknisi Komputer & Dukungan Operasional</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-muted bg-slate-100 px-2.5 py-0.5 rounded mt-1 sm:mt-0">Dec 2019 - Mar 2020</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">Badan Pengelolaan dan Aset Daerah (Gedung Sate) - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Menangani pemeliharaan perangkat kerja kantor (komputer, printer, dan jaringan LAN) untuk menunjang kelancaran operasional administrasi staf.</li>
+                                    <li>Membantu instalasi sistem operasi dan perangkat lunak perkantoran pada perangkat inventaris daerah.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 2. PENDIDIKAN -->
+                        <h3 class="text-xl font-bold text-fin-navy mb-6 pb-3 border-b border-fin-border flex items-center gap-2">
+                            <i class="fas fa-graduation-cap text-fin-emerald"></i> Jenjang Pendidikan
+                        </h3>
+
+                        <div id="cv-source-edu" class="relative border-l-2 border-slate-200 ml-3 space-y-8 mb-10">
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-fin-emerald border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">Diploma 3 Komputerisasi Akuntansi, IPK 3.92/4.00</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-emerald bg-fin-emeraldLight px-2.5 py-0.5 rounded mt-1 sm:mt-0">Sep 2023 - Oct 2026</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">Universitas Komputer Indonesia - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Menyelesaikan Tugas Akhir: "Perancangan Sistem Informasi Akuntansi Laporan Keuangan Laba Rugi Menggunakan CodeIgniter 4 dan MySQL pada Depot Es Kristal Maju Jaya" berbasis standar SAK EMKM.</li>
+                                </ul>
+                            </div>
+
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-slate-400 border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">SMK Teknik Komputer dan Jaringan, Nilai Akhir 87.00/100.00</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-muted bg-slate-100 px-2.5 py-0.5 rounded mt-1 sm:mt-0">Jul 2018 - Jun 2021</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">SMK Muhammadiyah 2 Cibiru - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Aktif dalam organisasi Ikatan Pelajar Muhammadiyah (IPM) serta menguasai pengelolaan sistem komputer dan administrasi perkantoran dasar.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 3. PENGALAMAN ORGANISASI -->
+                        <h3 class="text-xl font-bold text-fin-navy mb-6 pb-3 border-b border-fin-border flex items-center gap-2">
+                            <i class="fas fa-users text-fin-emerald"></i> Pengalaman Organisasi & Pengelolaan Anggaran
+                        </h3>
+
+                        <div id="cv-source-org" class="relative border-l-2 border-slate-200 ml-3 space-y-8">
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-fin-emerald border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">Ketua Divisi Pengembangan Potensi & Penanggung Jawab Anggaran Kegiatan</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-emerald bg-fin-emeraldLight px-2.5 py-0.5 rounded mt-1 sm:mt-0">Jan 2025 - Nov 2025</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">Himpunan Mahasiswa Komputerisasi Akuntansi (HIMA KA) - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Menyusun Rencana Anggaran Biaya (RAB), mengendalikan realisasi pengeluaran kas kegiatan, serta menyusun Laporan Pertanggungjawaban (LPJ) keuangan pada program kerja divisi.</li>
+                                    <li>Menjadi Ketua Pelaksana Kunjungan Industri ke Otoritas Jasa Keuangan (OJK), Latihan Dasar Kepemimpinan (LDK), dan Workshop Pengembangan Web dengan tata kelola anggaran yang transparan dan akuntabel.</li>
+                                </ul>
+                            </div>
+
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-slate-400 border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">Anggota Divisi Publikasi, Dekorasi & Dokumentasi (PDD)</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-muted bg-slate-100 px-2.5 py-0.5 rounded mt-1 sm:mt-0">Jan 2024 - Dec 2024</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">Kepanitiaan Program Studi Komputerisasi Akuntansi - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Mengarsipkan dokumentasi dan bukti administrasi kegiatan secara terstruktur pada repositori digital organisasi.</li>
+                                </ul>
+                            </div>
+
+                            <div class="cv-entry relative pl-7">
+                                <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-slate-400 border-2 border-white"></div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                    <h4 class="entry-title text-base font-bold text-fin-navy">Anggota Organisasi</h4>
+                                    <span class="entry-date text-xs font-semibold text-fin-muted bg-slate-100 px-2.5 py-0.5 rounded mt-1 sm:mt-0">Jan 2019 - Dec 2019</span>
+                                </div>
+                                <p class="entry-org text-sm font-medium text-fin-muted mb-2.5">Ikatan Pelajar Muhammadiyah (IPM) - Bandung, Indonesia</p>
+                                <ul class="entry-bullets space-y-1.5 text-fin-muted text-sm leading-relaxed list-disc pl-4">
+                                    <li>Mendukung administrasi kegiatan kepemudaan serta berkoordinasi lintas divisi dalam pelaksanaan program kerja sekolah.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATES SECTION -->
+        <section id="certs" class="py-20 bg-fin-bg border-t border-fin-border">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <span class="text-xs font-bold tracking-wider uppercase text-fin-emerald block mb-2" data-aos="fade-up">04. Kredensial & Publikasi</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-fin-navy mb-10" data-aos="fade-up">Sertifikasi, Seminar & Penghargaan</h2>
+
+                <div id="cv-source-certs" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Cert 1: INJURATECH -->
+                    <div class="cv-cert-entry fin-card p-6 border-t-4 border-t-fin-emerald flex flex-col" data-aos="fade-up">
+                        <span class="cert-year text-xs font-bold text-fin-emerald mb-1.5">2025</span>
+                        <h3 class="cert-title text-base font-bold text-fin-navy mb-2">Publikasi Jurnal Ilmiah – INJURATECH (SINTA 5)</h3>
+                        <p class="cert-desc text-fin-muted text-sm mb-4 flex-grow">Menerbitkan artikel ilmiah tentang perancangan Sistem Informasi Akuntansi Laporan Posisi Keuangan berbasis PHP dan MySQL pada usaha garmen.</p>
+                        <div class="pt-3 border-t border-fin-border">
+                            <a href="https://drive.google.com/file/d/1N3XvbbuEGJkii5Mbw07EU1ptQqfnzYBA/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-fin-emerald text-xs font-semibold hover:underline inline-flex items-center gap-1.5">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Lihat Dokumen
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 2: Webinar IAI Jawa Barat -->
+                    <div class="cv-cert-entry fin-card p-6 border-t-4 border-t-fin-gold flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                        <span class="cert-year text-xs font-bold text-fin-gold mb-1.5">2024</span>
+                        <h3 class="cert-title text-base font-bold text-fin-navy mb-2">Ikatan Akuntan Indonesia (IAI) Jawa Barat & FEB UNPAD (3 SKP)</h3>
+                        <p class="cert-desc text-fin-muted text-sm mb-4 flex-grow">Sertifikat kompetensi peserta webinar <em>"Strategic Financial Planning Toward Geopolitical Uncertainty"</em> dengan bobot 3 Satuan Kredit Profesi (SKP).</p>
+                        <div class="pt-3 border-t border-fin-border">
+                            <a href="https://drive.google.com/file/d/1KR23o_Ld1iIdXygBDAvv65pbb8J6Ams0/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-fin-gold text-xs font-semibold hover:underline inline-flex items-center gap-1.5">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Lihat Sertifikat
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 3: SEMBADHA PKN STAN -->
+                    <div class="cv-cert-entry fin-card p-6 border-t-4 border-t-fin-navy flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                        <span class="cert-year text-xs font-bold text-fin-navy mb-1.5">2024</span>
+                        <h3 class="cert-title text-base font-bold text-fin-navy mb-2">Penyaji & Pemakalah – Prosiding SEMBADHA (PKN STAN)</h3>
+                        <p class="cert-desc text-fin-muted text-sm mb-4 flex-grow">Mempresentasikan hasil pengabdian dan efisiensi operasional UMKM pada seminar nasional yang diselenggarakan oleh Politeknik Keuangan Negara STAN.</p>
+                        <div class="pt-3 border-t border-fin-border">
+                            <a href="https://drive.google.com/file/d/1Vj3NyV1Jejie6SU639cClcQVwo6oiVGQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-fin-navy text-xs font-semibold hover:underline inline-flex items-center gap-1.5">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Lihat Sertifikat
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 4: PKM-PI Pendanaan -->
+                    <div class="cv-cert-entry fin-card p-6 border-t-4 border-t-fin-emerald flex flex-col" data-aos="fade-up">
+                        <span class="cert-year text-xs font-bold text-fin-emerald mb-1.5">2024</span>
+                        <h3 class="cert-title text-base font-bold text-fin-navy mb-2">Ketua Tim Pendanaan Nasional – PKM-PI Kemdikbudristek</h3>
+                        <p class="cert-desc text-fin-muted text-sm mb-4 flex-grow">Memimpin tim inovasi penerapan teknologi bagi mitra UMKM serta mengelola administrasi anggaran dan laporan pertanggungjawaban hibah.</p>
+                        <div class="pt-3 border-t border-fin-border">
+                            <a href="https://drive.google.com/file/d/1Qzamz3KM_Sz6L-SMuHdB3WNcSUepnjTk/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-fin-emerald text-xs font-semibold hover:underline inline-flex items-center gap-1.5">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Lihat Sertifikat
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 5: Seminar Automasi Bisnis UNIKOM -->
+                    <div class="cv-cert-entry fin-card p-6 border-t-4 border-t-sky-700 flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                        <span class="cert-year text-xs font-bold text-sky-700 mb-1.5">2025</span>
+                        <h3 class="cert-title text-base font-bold text-fin-navy mb-2">Seminar Komputerisasi Akuntansi – Automasi Bisnis (UNIKOM)</h3>
+                        <p class="cert-desc text-fin-muted text-sm mb-4 flex-grow">Mengikuti seminar program studi Komputerisasi Akuntansi mengenai pemanfaatan automasi proses bisnis dan pelaporan keuangan modern.</p>
+                        <div class="pt-3 border-t border-fin-border">
+                            <a href="https://drive.google.com/file/d/1DEl3wsOErwg1nsMUhmEFxf8_dymjDe9l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-sky-700 text-xs font-semibold hover:underline inline-flex items-center gap-1.5">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Lihat Sertifikat
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Cert 6: CCNA & Sertifikasi Teknis -->
+                    <div class="cv-cert-entry fin-card p-6 border-t-4 border-t-slate-600 flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                        <span class="cert-year text-xs font-bold text-slate-600 mb-1.5">2024 - 2026</span>
+                        <h3 class="cert-title text-base font-bold text-fin-navy mb-2">Sertifikasi CCNA & Pemrograman Web / Database</h3>
+                        <p class="cert-desc text-fin-muted text-sm mb-4 flex-grow">Sertifikasi Cisco Certified Network Associate (CCNA) dan Dicoding Indonesia sebagai nilai tambah dalam keamanan data serta pengelolaan sistem informasi keuangan.</p>
+                        <div class="pt-3 border-t border-fin-border">
+                            <a href="https://drive.google.com/file/d/1gCKjdoJOukQK6QYZavmwuVq3Bizc_rQN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-slate-700 text-xs font-semibold hover:underline inline-flex items-center gap-1.5">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Lihat Sertifikat
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 bg-white border-t border-fin-border">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <span class="text-xs font-bold tracking-wider uppercase text-fin-emerald block mb-2" data-aos="fade-right">05. Kontak</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-fin-navy mb-10" data-aos="fade-right">Hubungi untuk Peluang Kerja</h2>
+
+                <div class="grid lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-5 space-y-4" data-aos="fade-right">
+                        <div class="fin-card p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-fin-emeraldLight text-fin-emerald flex items-center justify-center shrink-0">
+                                <i class="fas fa-map-marker-alt text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-fin-muted">Domisili</p>
+                                <p class="text-sm font-bold text-fin-navy">Jalan Cilengkrang 1, Kota Bandung, Jawa Barat</p>
+                            </div>
+                        </div>
+
+                        <div class="fin-card p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-fin-emeraldLight text-fin-emerald flex items-center justify-center shrink-0">
+                                <i class="fas fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-fin-muted">Email</p>
+                                <p class="text-sm font-bold text-fin-navy">rizkinuraini158@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="fin-card p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-fin-emeraldLight text-fin-emerald flex items-center justify-center shrink-0">
+                                <i class="fas fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-fin-muted">Telepon / WhatsApp</p>
+                                <p class="text-sm font-bold text-fin-navy">083821196314</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 fin-card p-8" data-aos="fade-left">
+                        <form class="space-y-4" action="https://formspree.io/f/mvkzqyqv" method="POST">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-fin-navy mb-1">Nama Depan</label>
+                                    <input type="text" name="first_name" placeholder="Contoh: Budi" class="w-full rounded-lg bg-fin-bg border border-fin-border p-3 text-fin-navy focus:outline-none focus:border-fin-emerald text-sm" required>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-fin-navy mb-1">Nama Belakang / Instansi</label>
+                                    <input type="text" name="last_name" placeholder="Contoh: PT Maju Sejahtera" class="w-full rounded-lg bg-fin-bg border border-fin-border p-3 text-fin-navy focus:outline-none focus:border-fin-emerald text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-fin-navy mb-1">Alamat Email</label>
+                                <input type="email" name="email" placeholder="nama@perusahaan.com" class="w-full rounded-lg bg-fin-bg border border-fin-border p-3 text-fin-navy focus:outline-none focus:border-fin-emerald text-sm" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-fin-navy mb-1">Pesan</label>
+                                <textarea name="message" rows="4" placeholder="Tuliskan pesan atau informasi lowongan kerja..." class="w-full rounded-lg bg-fin-bg border border-fin-border p-3 text-fin-navy focus:outline-none focus:border-fin-emerald text-sm resize-none" required></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full rounded-lg bg-fin-emerald text-white font-semibold text-sm py-3 hover:bg-emerald-800 transition-colors cursor-pointer">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-fin-border py-8 text-center bg-fin-navy text-slate-300">
+            <p class="text-xs">© 2026 Rizki Nuraini. Portofolio Akuntansi & Sistem Keuangan.</p>
+        </footer>
+    </div>
+
+    <!-- =================================================================
+         TEMPLATE CV PDF (FORMAT ATS BERSIH: FOTO DI KIRI, INFO DI KANAN)
+         ================================================================= -->
+    <div id="cv-print-area">
+        <div class="cv-header-box">
+            <img src="3x4.jpg" alt="Foto Rizki Nuraini" class="cv-header-photo" onerror="this.style.display='none'">
+            <div class="cv-header-info">
+                <div class="cv-header-name">RIZKI NURAINI</div>
+                <div class="cv-header-contact">
+                    083821196314 | rizkinuraini158@gmail.com | https://www.linkedin.com/in/rizki-nuraini-97b1512a6/ | <span id="cv-dynamic-url">https://portofolio-rizki-nu.vercel.app/</span>
+                </div>
+                <div class="cv-header-address">Jalan Cilengkrang 1, Bandung</div>
+                <div class="cv-summary" id="cv-out-summary"></div>
+            </div>
+        </div>
+
+        <div class="cv-section-title">Jenjang Pendidikan</div>
+        <div id="cv-out-edu"></div>
+
+        <div class="cv-section-title">Pengalaman Kerja</div>
+        <div id="cv-out-work"></div>
+
+        <div class="cv-section-title">Pengalaman Organisasi</div>
+        <div id="cv-out-org"></div>
+
+        <div class="cv-section-title">Keterampilan, Prestasi & Sertifikasi</div>
+        <ul class="cv-list cv-cert-list" id="cv-out-certs"></ul>
+    </div>
+
+    <!-- AOS & Script Eksternal -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
