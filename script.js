@@ -45,7 +45,7 @@ function generateAndDownloadCV() {
         });
     }
 
-    // 2. Sinkronisasi urutan CV Keuangan: Pendidikan -> Pengalaman Kerja -> Organisasi
+    // 2. Sinkronisasi urutan CV: Pendidikan -> Pengalaman Kerja -> Pengalaman Organisasi
     populateSection('cv-source-edu', 'cv-out-edu');
     populateSection('cv-source-work', 'cv-out-work');
     populateSection('cv-source-org', 'cv-out-org');
@@ -78,13 +78,111 @@ function generateAndDownloadCV() {
 // INISIALISASI INTERAKSI HALAMAN
 // =========================================================
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Efek ketik peran di bidang Akuntansi & Keuangan
+    // 0. Animasi kursor pena / pulpen pencatat buku besar
+    const penCursor = document.getElementById('ledger-pen-cursor');
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (penCursor && hasFinePointer) {
+        let targetX = -100;
+        let targetY = -100;
+        let currentX = -100;
+        let currentY = -100;
+        let isVisible = false;
+
+        function animatePenCursor() {
+            currentX += (targetX - currentX) * 0.24;
+            currentY += (targetY - currentY) * 0.24;
+            penCursor.style.setProperty('--px', `${currentX - 6}px`);
+            penCursor.style.setProperty('--py', `${currentY - 24}px`);
+            penCursor.style.transform = `translate3d(${currentX - 6}px, ${currentY - 24}px, 0) rotate(-28deg)`;
+            requestAnimationFrame(animatePenCursor);
+        }
+        requestAnimationFrame(animatePenCursor);
+
+        document.addEventListener('mousemove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!isVisible) {
+                currentX = targetX;
+                currentY = targetY;
+                penCursor.style.opacity = '1';
+                isVisible = true;
+            }
+        });
+
+        document.addEventListener('mouseleave', () => {
+            penCursor.style.opacity = '0';
+            isVisible = false;
+        });
+
+        document.addEventListener('mousedown', () => {
+            penCursor.classList.add('writing-tap');
+        });
+
+        document.addEventListener('mouseup', () => {
+            penCursor.classList.remove('writing-tap');
+        });
+
+        const interactiveTargets = document.querySelectorAll('a, button, .fin-card, input, textarea');
+        interactiveTargets.forEach(el => {
+            el.addEventListener('mouseenter', () => penCursor.classList.add('active-hover'));
+            el.addEventListener('mouseleave', () => penCursor.classList.remove('active-hover'));
+        });
+    }
+
+    // 1. Efek feedback visual saat menu navigasi & tombol diklik
+    const menuLinks = document.querySelectorAll('#nav-menu .nav-link');
+    const allNavLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    allNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            link.classList.add('click-flash');
+            setTimeout(() => link.classList.remove('click-flash'), 220);
+
+            const targetId = link.getAttribute('href');
+            menuLinks.forEach(item => {
+                item.classList.toggle('active-nav', item.getAttribute('href') === targetId);
+            });
+        });
+    });
+
+    document.querySelectorAll('.press-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.classList.add('click-flash');
+            setTimeout(() => btn.classList.remove('click-flash'), 200);
+        });
+    });
+
+    // Update menu aktif otomatis sesuai posisi scroll
+    function syncActiveMenuOnScroll() {
+        let currentSectionId = 'home';
+        const scrollPosition = window.scrollY + 140;
+
+        sections.forEach(section => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            if (scrollPosition >= top && scrollPosition < top + height) {
+                currentSectionId = section.getAttribute('id');
+            }
+        });
+
+        menuLinks.forEach(item => {
+            const isMatch = item.getAttribute('href') === `#${currentSectionId}`;
+            item.classList.toggle('active-nav', isMatch);
+        });
+    }
+
+    window.addEventListener('scroll', syncActiveMenuOnScroll, { passive: true });
+    syncActiveMenuOnScroll();
+
+    // 2. Efek ketik peran di bidang Akuntansi & Keuangan
     new Typed('#typed-text', {
         strings: [
             'Staf Akuntansi & Keuangan',
             'Administrasi Keuangan & Kas',
-            'Pengolahan Data & Inventaris',
-            'Sistem Informasi Akuntansi (SAK EMKM)'
+            'Pengolahan Data & Persediaan',
+            'Sistem Informasi Akuntansi'
         ],
         typeSpeed: 45,
         backSpeed: 28,
@@ -93,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
         cursorChar: '|'
     });
 
-    // 2. Filter Kategori Portofolio
+    // 3. Filter Kategori Portofolio
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectItems = document.querySelectorAll('.project-item');
 
@@ -117,14 +215,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 3. Animasi Scroll (AOS)
+    // 4. Animasi Scroll (AOS)
     AOS.init({
         once: true,
         offset: 50,
         duration: 750
     });
 
-    // 4. Bayangan Navbar saat di-scroll
+    // 5. Bayangan Navbar saat di-scroll
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 30) {

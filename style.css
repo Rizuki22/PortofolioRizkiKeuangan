@@ -7,6 +7,57 @@ body {
     overflow-x: hidden;
 }
 
+/* Kursor pena / pulpen pencatat buku besar di perangkat pointer/desktop */
+#ledger-pen-cursor {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body,
+    a,
+    button,
+    input,
+    textarea {
+        cursor: none !important;
+    }
+
+    #ledger-pen-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1.5px solid #047857;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        transform: translate3d(-100px, -100px, 0) rotate(-28deg);
+        transition: opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.08s ease-out;
+    }
+
+    #ledger-pen-cursor.active-hover {
+        background: #ecfdf5;
+        border-color: #047857;
+        color: #047857;
+        transform: translate3d(var(--px, -100px), var(--py, -100px), 0) scale(1.12) rotate(-18deg);
+    }
+
+    #ledger-pen-cursor.writing-tap {
+        background: #047857;
+        border-color: #047857;
+        color: #ffffff;
+        transform: translate3d(var(--px, -100px), var(--py, -100px), 0) scale(0.88) rotate(-42deg);
+    }
+}
+
 /* Pola grid halus menyerupai kertas buku besar (ledger) */
 .ledger-pattern {
     position: fixed;
@@ -20,9 +71,38 @@ body {
 }
 
 .fin-nav {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid #e2e8f0;
+}
+
+/* Efek feedback klik pada menu navigasi */
+.nav-link {
+    position: relative;
+}
+
+.nav-link:active,
+.nav-link.click-flash {
+    transform: scale(0.95);
+    background-color: #ecfdf5;
+    color: #047857 !important;
+}
+
+.nav-link.active-nav {
+    color: #047857 !important;
+    font-weight: 700;
+    background-color: #ecfdf5;
+}
+
+/* Efek feedback klik pada tombol */
+.press-btn {
+    transition: transform 0.14s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.press-btn:active,
+.press-btn.click-flash {
+    transform: scale(0.95);
+    box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.18);
 }
 
 .fin-card {
@@ -82,7 +162,8 @@ body {
         padding: 0 !important;
     }
 
-    #web-portfolio-root {
+    #web-portfolio-root,
+    #ledger-pen-cursor {
         display: none !important;
     }
 
